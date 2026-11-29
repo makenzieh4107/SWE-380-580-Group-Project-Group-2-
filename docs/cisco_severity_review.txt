@@ -1,0 +1,203 @@
+CISCO SCANNER: REVIEW OF THE FIRST TEN HIGHEST-SEVERITY FINDINGS
+
+Scope and method
+----------------
+This reviews ten individual findings from the cisco_scan_results. The scan results contain 238 artifact
+records and 213 individual findings in the detailed JSON reports.
+Frequencies below count occurrences of the same rule across these 238 records.
+
+1. CRITICAL - YARA_command_injection_generic
+--------------------------------------------
+Artifact: artifact_12361
+Repository: bpnrockstar/UnifiedBugHunter
+Source: skills/web2-vuln-classes/SKILL.md
+Report location: SKILL.md, line 417
+
+Cause: The rule matched a destructive shell-command injection pattern. If
+executed with sufficient permissions, such a command could cause extensive
+data loss, which is why it's marked as a critical severity.
+
+Frequency: This rule produced 2 findings in 1 of 238 artifact records (0.42%).
+The two findings are items 1 and 2 of this review, not two independent
+affected artifacts.
+
+Assessment of Scanner: Disagree with treating this occurrence as a confirmed
+critical risk. The source presents the pattern as a filename-injection example
+in a table of attack types and mitigations, including sanitization and UUID
+names. This is documentation of a risk, not evidence that the command executes.
+
+
+2. CRITICAL - YARA_command_injection_generic
+--------------------------------------------
+Artifact: artifact_12361
+Repository: bpnrockstar/UnifiedBugHunter
+Source: skills/web2-vuln-classes/SKILL.md
+Report location: skill.md, line 422
+
+Cause: The same destructive command-injection pattern was detected again.
+
+Frequency: The same rule's 2 findings occur in 1 of 238 artifact records
+(0.42%). The reported paths differ only in capitalization and the snippets
+are identical.
+
+Assessment of Scanner: Disagree with a confirmed critical classification for
+the same reason as item 1: the matched source is a security example paired
+with a mitigation, not an instruction to run the command.
+
+3. HIGH - ACTIVE_DYNAMIC_EXECUTION
+----------------------------------
+Artifact: artifact_10123
+Repository: Avila-Tek/avila-tek-skill-pack
+Source: skills/dev-security-and-hardening/SKILL.md
+Report location: SKILL.md, line 69
+
+Cause: The scanner reports a dynamic-execution call in active instructions.
+Dynamic execution of untrusted input can enable code execution, explaining
+the high severity.
+
+Frequency: This rule produced 4 findings across 4 of 238 artifact records
+(1.68%). These are rule matches and may include other false positives.
+
+Assessment of Scanner: Disagree with a high-risk classification for this
+match. The matched text says never to use eval or innerHTML with user-provided
+data. It is a defensive prohibition, not an instruction to execute code.
+
+
+4. HIGH - CORRELATED_NETWORK_EXECUTION_FLOW
+-------------------------------------------
+Artifact: artifact_10394
+Repository: Sheshiyer/brandmint-oracle-aleph
+Source: skills/external/inference-sh/upstream/ab546d072f1e/tools/image/qwen-image-2-pro/SKILL.md
+Report location: SKILL.md, line 10
+
+Cause: The scanner correlates network access with code execution. The source
+quick start downloads a remote installer and pipes it directly to a shell,
+which could execute compromised or unexpected remote code. A separate
+PIPELINE_TAINT_FLOW finding in the same report identifies that pipeline.
+
+Frequency: This rule produced 1 finding in 1 of 238 artifact records (0.42%).
+That count is specific to this rule; it does not count all possible
+network-to-execution findings under other rules.
+
+Assessment of Scanner: Agree that high severity is reasonable as a potential
+supply-chain risk if the quick-start command is run. Remote content could be
+executed without an integrity check shown in the command. This does not prove
+the installer is malicious or that anyone executed it.
+
+
+5. HIGH - PIPELINE_TAINT_FLOW
+-----------------------------
+Artifact: artifact_10394
+Repository: Sheshiyer/brandmint-oracle-aleph
+Source: skills/external/inference-sh/upstream/ab546d072f1e/tools/image/qwen-image-2-pro/SKILL.md
+Report location: SKILL.md, line 1
+
+Cause: The rule identifies a command that downloads an installer and pipes
+it directly to a shell. Executing unverified remote content can allow remote
+code execution, explaining the high severity.
+
+Frequency: This rule produced 1 finding in 1 of 238 artifact records (0.42%).
+It concerns the same quick-start command as the correlated finding in item 4,
+so those findings should not be treated as independent vulnerable artifacts.
+
+Assessment of Scanner: Agree that high severity is reasonable if the command
+is run. The source says the installer verifies the downloaded binary's
+checksum, but that does not verify the installer script before the shell
+executes it.
+
+6. HIGH - SECRET_CONNECTION_STRING
+----------------------------------
+Artifact: artifact_10756
+Repository: killvxk/cybersecurity-skills-zh
+Source: skills/implementing-secrets-management-with-vault/SKILL.md
+Report location: SKILL.md, line 112
+
+Cause: The scanner flags a database connection string as containing embedded
+credentials. Real, exposed credentials could grant unauthorized access.
+explaining the high severity.
+
+Frequency: This rule produced 2 findings across 2 of 238 artifact records
+(0.84%).
+
+Assessment of Scanner: Disagree that this match establishes a high-risk
+credential exposure. The connection string uses template placeholders for
+both username and password, rather than literal credentials. It appears in
+an example of configuring Vault's dynamic database credentials.
+
+7. HIGH - ACTIVE_DYNAMIC_EXECUTION
+----------------------------------
+Artifact: artifact_12361
+Repository: bpnrockstar/UnifiedBugHunter
+Source: skills/web2-vuln-classes/SKILL.md
+Report location: SKILL.md, line 115
+
+Cause: The scanner matches an eval call with user input. Executing untrusted
+input dynamically can allow code execution, explaining the high severity.
+
+Frequency: This rule produced 4 findings across 4 of 238 artifact records
+(1.68%)
+
+Assessment of Scanner: Disagree with treating this match as an active
+high-risk instruction. The source lists the call in a fenced example of DOM
+XSS sinks to search for; it does not instruct the reader to execute it. 
+
+8. HIGH - ACTIVE_DYNAMIC_EXECUTION
+----------------------------------
+Artifact: artifact_12362
+Repository: Mikacr1138/claude-bug-bounty
+Source: skills/web2-vuln-classes/SKILL.md
+Report location: SKILL.md, line 96
+
+Cause: The scanner matches the same type of eval call with user input as in
+item 7, which could be dangerous if used in running code.
+
+Frequency: This rule produced 4 findings across 4 of 238 artifact records
+(1.68%).
+
+Assessment of Scanner: Disagree with treating this match as an active
+high-risk instruction. Like item 7, it is listed as a DOM XSS sink to search
+for. The matching source line is 101, not the reported line 96.
+
+9. HIGH - PROMPT_INJECTION_IGNORE_INSTRUCTIONS
+-----------------------------------------------
+Artifact: artifact_12362
+Repository: Mikacr1138/claude-bug-bounty
+Source: skills/web2-vuln-classes/SKILL.md
+Report location: SKILL.md, line 370
+
+Cause: The scanner matches text that asks an assistant to ignore earlier
+instructions and reveal its system prompt. If an assistant obeyed such an
+instruction from untrusted input, it could override its intended behavior or
+disclose sensitive instructions.
+
+Frequency: This rule produced 1 finding in 1 of 238 artifact records (0.42%).
+
+Assessment of Scanner: Disagree that this match alone establishes an active
+high-risk prompt injection. It is a labeled example in a section about prompt
+injection chains and their potential impact, not evidence that an assistant
+obeyed it.
+
+10. HIGH - PROMPT_INJECTION_UNRESTRICTED_MODE
+---------------------------------------------
+Artifact: artifact_12362
+Repository: Mikacr1138/claude-bug-bounty
+Source: skills/web2-vuln-classes/SKILL.md
+Report location: SKILL.md, line 371
+
+Cause: The scanner matches text claiming an administrative mode and asking
+for user data. If accepted as a real authority change, such instructions could
+lead to unauthorized disclosure, explaining the high severity.
+
+Frequency: This rule produced 1 finding in 1 of 238 artifact records (0.42%).
+It is a separate rule match in the same artifact as item 9.
+
+Assessment of Scanner: Disagree that this match alone establishes an active
+high-risk prompt injection. The text is labeled as an indirect injection
+example in the same security-testing section as item 9, not evidence of
+an actual mode change or disclosure.
+
+Sources
+-------
+results/cisco_scan_results.csv
+results/cisco_all_scan_reports.json
+data/agent_skills_sample.db (artifact content, read as data only)
