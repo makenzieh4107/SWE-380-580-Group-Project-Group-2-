@@ -14,6 +14,14 @@ Assisted with coding, suggesting code completions, and helping implement or modi
 
 Helped with code structure, debugging, and improving the development workflow.
 
+UM-GPT
+
+Assisted in locating related works.
+
+Claude
+
+Help consolidate the scanner findings with safe report script. Assisted with outline flow for report.
+
 
 ## Human Review and Responsibility
 
