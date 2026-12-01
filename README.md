@@ -56,6 +56,19 @@ This project is organized as a reproducible analysis workflow for comparing GitS
 
 ### 1. Set up the environment
 
+The repository also includes a Makefile for common setup and analysis commands.
+GNU Make must be available on the system. A full list of targets is available with:
+
+```bash
+make help
+```
+
+Create the virtual environment and install dependencies with:
+
+```bash
+make setup
+```
+
 From the repository root, create and activate a Python environment, then install the project dependencies:
 
 ```bash
